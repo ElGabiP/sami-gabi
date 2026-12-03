@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🐼🐻 Aniversario Osuno</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app-container">
+
+    <!-- ==================== PANTALLA 1: PRESENTACIÓN ==================== -->
+    <section id="title-screen" class="screen active">
+      <div class="logo-arc" aria-label="SAMI-3-GABI">
+        <span class="letter l1">S</span>
+        <span class="letter l2">A</span>
+        <span class="letter l3">M</span>
+        <span class="letter l4">I</span>
+        <span class="letter center-orb">3</span>
+        <span class="letter l6">G</span>
+        <span class="letter l7">A</span>
+        <span class="letter l8">B</span>
+        <span class="letter l9">I</span>
+      </div>
+
+      <!-- Osito Panda en CSS (basado en imagen 2) -->
+      <div class="panda-showcase">
+        <div class="panda-title-art">
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+          <div class="head">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="blush left"></div>
+            <div class="blush right"></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="scarf"></div>
+          <div class="body">
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+            <div class="shorts"></div>
+          </div>
+          <div class="foot left"></div>
+          <div class="foot right"></div>
+          <div class="held-heart">💐</div>
+        </div>
+      </div>
+
+      <button id="start-btn" class="nes-start-btn">START</button>
+      <p class="subtitle-hint">¡3 AÑOS! • TOCÁ START</p>
+    </section>
+
+    <!-- ==================== PANTALLA 2: NIVEL JUGABLE ==================== -->
+    <section id="game-screen" class="screen">
+      <!-- HUD Superior -->
+      <header class="hud">
+        <div class="hud-top-row">
+          <div class="health-bar-wrapper" title="Vida">
+            <div id="health-fill" class="health-fill"></div>
+          </div>
+          <div id="timer-display" class="timer-display">60</div>
+          <div class="counter-display">
+            <span id="collected-count">0</span>/8
+          </div>
+          <button id="mute-btn" class="mute-btn" aria-label="Silenciar sonido">🔊</button>
+        </div>
+        <div id="item-phrase" class="item-phrase">
+          ¡Recogé los 8 recuerdos y activá el interruptor gris!
+        </div>
+      </header>
+
+      <!-- Tablero 12x16 -->
+      <div class="board-wrapper">
+        <div id="game-board" class="game-board"></div>
+      </div>
+
+      <!-- Cruceta Táctil (D-Pad) -->
+      <footer class="controls-area">
+        <div class="dpad">
+  <button class="dpad-btn up" data-dir="up" aria-label="Arriba"></button>
+  <button class="dpad-btn left" data-dir="left" aria-label="Izquierda"></button>
+  <div class="dpad-center"></div>
+  <button class="dpad-btn right" data-dir="right" aria-label="Derecha"></button>
+  <button class="dpad-btn down" data-dir="down" aria-label="Abajo"></button>
+</div>
+      </footer>
+    </section>
+
+    <!-- ==================== MODAL DE VICTORIA (IMAGEN 3) ==================== -->
+    <div id="win-modal" class="modal hidden">
+      <div class="modal-card win-card">
+        <!-- Rostro grande del Osito Pardo en CSS -->
+        <div class="brown-bear-face">
+          <div class="bb-ear left"><span></span></div>
+          <div class="bb-ear right"><span></span></div>
+          <div class="bb-head">
+            <div class="bb-eye left"></div>
+            <div class="bb-eye right"></div>
+            <div class="bb-blush left"></div>
+            <div class="bb-blush right"></div>
+            <div class="bb-snout">
+              <div class="bb-mouth"></div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="modal-title win-title">¡FELIZ 3° ANIVERSARIO!</h2>
+        <p id="win-message" class="modal-text">
+          ¡Gracias por estos 3 años increíbles juntos! Cada momento, cada comida rica y cada aventura con vos vale más que cualquier puntaje.
+        </p>
+        <button id="play-again-win" class="nes-action-btn">JUGAR OTRA VEZ</button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL DE GAME OVER (IMAGEN 4) ==================== -->
+    <div id="gameover-modal" class="modal hidden">
+      <div class="modal-card gameover-card">
+        <!-- Escena en CSS de los dos ositos abrazados -->
+        <div class="hug-scene">
+          <!-- Panda arriba abrazando -->
+          <div class="hug-panda">
+            <div class="hp-ear left"></div>
+            <div class="hp-ear right"></div>
+            <div class="hp-head">
+              <div class="hp-eye left"></div>
+              <div class="hp-eye right"></div>
+              <div class="hp-blush left"></div>
+              <div class="hp-blush right"></div>
+              <div class="hp-mouth"></div>
+            </div>
+            <div class="hp-arm left"></div>
+            <div class="hp-arm right"></div>
+          </div>
+          <!-- Osito pardo acostado -->
+          <div class="hug-brown">
+            <div class="hb-ear top"></div>
+            <div class="hb-ear bottom"></div>
+            <div class="hb-head">
+              <div class="hb-eye top"></div>
+              <div class="hb-eye bottom"></div>
+              <div class="hb-blush"></div>
+              <div class="hb-mouth"></div>
+            </div>
+            <div class="hb-body"></div>
+          </div>
+        </div>
+
+        <h2 class="modal-title lose-title">GAME OVER</h2>
+        <p id="gameover-reason" class="modal-text">
+          ¡El estrés nos ganó esta vez, pero siempre nos tenemos el uno al otro!
+        </p>
+        <button id="retry-btn" class="nes-action-btn">INTENTAR DE NUEVO</button>
+      </div>
+    </div>
+
+  </main>
+<script src="script.js"></script>
+</body>
+</html>

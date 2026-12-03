@@ -1,0 +1,961 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Press+Start+2P&display=swap');
+
+/* ==================== VARIABLES Y RESET ==================== */
+:root {
+  --bg-dark: #0a0a0c;
+  --wall-base: #1f8a2e;
+  --wall-light: #5ce65c;
+  --wall-dark: #0e4a16;
+  --floor-bg: #000000;
+  --hud-orange: #f87818;
+  --hud-yellow: #f8d830;
+  --font-retro: 'Press Start 2P', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+html, body {
+  width: 100%;
+  height: 100dvh;
+  background-color: var(--bg-dark);
+  font-family: var(--font-retro);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-container {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 100dvh;
+  background: #000;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Desenfoque del fondo cuando se abre un modal */
+.screen.blurred {
+  filter: blur(5px) saturate(0.35) brightness(0.55);
+  transition: filter 0.4s ease;
+  pointer-events: none;
+}
+
+/* ==================== PANTALLA 1: PRESENTACIÓN ==================== */
+#title-screen {
+  background-color: #ffffff;
+  padding: 6dvh 12px 5dvh;
+  justify-content: space-evenly;
+}
+
+/* Logo arqueado estilo Abscondee */
+.logo-arc {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 1px;
+  margin-top: 10px;
+}
+
+.logo-arc .letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 8.5vw, 3.75rem);
+  color: #1028b8;
+  text-shadow:
+    -2px -2px 0 #000,
+     2px -2px 0 #000,
+    -2px  2px 0 #000,
+     2px  2px 0 #000,
+     0px  3px 0 #000;
+}
+
+.l1 { transform: translateY(14px) rotate(-18deg); }
+.l2 { transform: translateY(6px) rotate(-12deg); }
+.l3 { transform: translateY(1px) rotate(-6deg); }
+.l4 { transform: translateY(-2px) rotate(-2deg); }
+.l6 { transform: translateY(-2px) rotate(2deg); }
+.l7 { transform: translateY(1px) rotate(6deg); }
+.l8 { transform: translateY(6px) rotate(12deg); }
+.l9 { transform: translateY(14px) rotate(18deg); }
+
+/* El "3" central en esfera celeste/azul como la "O" de Abscondee */
+.center-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #78d8ff 0%, #1028b8 70%);
+  border: 3px solid #000;
+  color: #fff !important;
+  font-size: 1.3rem !important;
+  transform: translateY(-4px);
+  margin: 0 2px;
+}
+
+/* Osito Panda en pantalla de título (CSS puro - Imagen 2) */
+.panda-showcase {
+  position: relative;
+  width: 150px;
+  height: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: floatPanda 2.2s ease-in-out infinite;
+}
+
+@keyframes floatPanda {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.panda-title-art {
+  position: relative;
+  width: 120px;
+  height: 145px;
+}
+
+.panda-title-art .ear {
+  position: absolute;
+  top: 2px;
+  width: 28px;
+  height: 28px;
+  background: #3a2318;
+  border-radius: 50%;
+  z-index: 1;
+}
+.panda-title-art .ear.left { left: 8px; }
+.panda-title-art .ear.right { right: 8px; }
+
+.panda-title-art .head {
+  position: absolute;
+  top: 10px;
+  left: 6px;
+  width: 108px;
+  height: 82px;
+  background: #fff;
+  border: 4px solid #3a2318;
+  border-radius: 50% 50% 46% 46%;
+  z-index: 2;
+}
+
+.panda-title-art .eye {
+  position: absolute;
+  top: 40px;
+  width: 11px;
+  height: 12px;
+  background: #3a2318;
+  border-radius: 50%;
+}
+.panda-title-art .eye.left { left: 26px; }
+.panda-title-art .eye.right { right: 26px; }
+
+.panda-title-art .blush {
+  position: absolute;
+  top: 48px;
+  width: 18px;
+  height: 13px;
+  background: #ffb3ba;
+  border-radius: 50%;
+}
+.panda-title-art .blush.left { left: 10px; }
+.panda-title-art .blush.right { right: 10px; }
+
+.panda-title-art .mouth {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 13px;
+  background: #e67a88;
+  border: 2.5px solid #3a2318;
+  border-radius: 30% 30% 50% 50%;
+}
+
+.panda-title-art .scarf {
+  position: absolute;
+  top: 87px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 12px;
+  background: #3a2318;
+  border-radius: 8px;
+  z-index: 4;
+}
+
+.panda-title-art .body {
+  position: absolute;
+  top: 86px;
+  left: 18px;
+  width: 84px;
+  height: 50px;
+  background: #fff;
+  border: 4px solid #3a2318;
+  border-radius: 40% 40% 45% 45%;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.panda-title-art .shorts {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 22px;
+  background: #e61919;
+  border-top: 3px solid #3a2318;
+}
+
+.panda-title-art .foot {
+  position: absolute;
+  bottom: 2px;
+  width: 24px;
+  height: 14px;
+  background: #fff;
+  border: 4px solid #3a2318;
+  border-radius: 50%;
+  z-index: 2;
+}
+.panda-title-art .foot.left { left: 26px; }
+.panda-title-art .foot.right { right: 26px; }
+
+.held-heart {
+  position: absolute;
+  top: 76px;
+  left: 18px;
+  font-size: 2rem;
+  z-index: 5;
+  filter: drop-shadow(2px 2px 0 #3a2318);
+}
+
+/* Botón START pixelado */
+.nes-start-btn {
+  background: linear-gradient(180deg, #f8d830 0%, #f87818 65%, #c84000 100%);
+  border: 4px solid #000;
+  color: #fff;
+  font-family: var(--font-retro);
+  font-size: 1.35rem;
+  padding: 14px 28px;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 #000;
+  box-shadow: 0 5px 0 #000;
+  animation: pulseStart 1.1s infinite alternate;
+}
+
+.nes-start-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #000;
+}
+
+@keyframes pulseStart {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+.subtitle-hint {
+  font-size: 0.6rem;
+  color: #555;
+  text-align: center;
+}
+
+/* ==================== PANTALLA 2: NIVEL JUGABLE ==================== */
+#game-screen {
+  background-color: #000;
+  padding: 8px 8px 10px;
+}
+
+/* HUD Superior */
+.hud {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 4px;
+}
+
+.hud-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.health-bar-wrapper {
+  flex: 1;
+  height: 16px;
+  border: 2px solid #888;
+  background: #222;
+  padding: 1px;
+}
+
+.health-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ffa040 0%, #f87818 50%, #c04800 100%);
+  transition: width 0.15s linear;
+}
+
+.timer-display {
+  color: var(--hud-orange);
+  font-size: 0.95rem;
+  min-width: 32px;
+  text-align: center;
+}
+
+.counter-display {
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.mute-btn {
+  background: #222;
+  border: 2px solid #666;
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 3px 6px;
+  cursor: pointer;
+}
+
+.item-phrase {
+  height: 36px;
+  font-size: 0.58rem;
+  line-height: 1.35;
+  color: #ffd866;
+  text-align: center;
+  background: #141418;
+  border: 1px solid #333;
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+/* Contenedor y Matriz 12x16 */
+.board-wrapper {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+.game-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(16, 1fr);
+  aspect-ratio: 12 / 16;
+  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
+  background: #000;
+  border: 2px solid #1f8a2e;
+}
+
+.cell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Bloques verdes tridimensionales estilo Abscondee */
+.cell.wall {
+  background-color: var(--wall-base);
+  border-top: 3px solid var(--wall-light);
+  border-left: 3px solid var(--wall-light);
+  border-right: 3px solid var(--wall-dark);
+  border-bottom: 3px solid var(--wall-dark);
+  box-shadow: inset 0 0 0 1px #14631f;
+}
+
+/* Portal de inicio */
+.cell.start-portal::before {
+  content: '';
+  width: 82%;
+  height: 82%;
+  background: #444;
+  border: 3px solid #f87818;
+  border-radius: 50% 50% 0 0;
+}
+
+/* Interruptor central */
+.cell.switch::before {
+  content: '';
+  width: 78%;
+  height: 78%;
+  background: #999;
+  border: 3px solid #fff;
+  box-shadow: inset 0 0 0 3px #444;
+}
+.cell.switch.activated::before {
+  background: #4ce64c;
+  box-shadow: 0 0 8px #4ce64c;
+}
+
+/* Bloque naranja [O] que cierra la salida */
+.cell.gate {
+  background: #d85800;
+  border: 2px solid #ffa840;
+}
+.cell.gate::before {
+  content: '';
+  width: 48%;
+  height: 48%;
+  border-radius: 50%;
+  border: 2px solid #401800;
+}
+
+/* Escalera oculta de salida */
+.cell.exit-stairs {
+  background: repeating-linear-gradient(
+    180deg,
+    #f87818 0px,
+    #f87818 3px,
+    #301000 3px,
+    #301000 6px
+  );
+  border-left: 3px solid #ffa840;
+  border-right: 3px solid #ffa840;
+}
+.cell.exit-stairs::after {
+  content: '⬇';
+  position: absolute;
+  top: -16px;
+  color: #fff;
+  font-size: 0.75rem;
+  animation: bounceArrow 0.6s infinite alternate;
+}
+
+@keyframes bounceArrow {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+/* Ítems recolectables */
+.collectible {
+  font-size: clamp(0.85rem, 2.4vw, 1.3rem);
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, .9)) brightness(1.35);
+  animation: itemPop 0.9s infinite alternate;
+  z-index: 3;
+}
+
+@keyframes itemPop {
+  from { transform: scale(0.92); }
+  to { transform: scale(1.08); }
+}
+
+/* ==================== TRAMPAS STRESS DE 2x2 CELDAS ==================== */
+.stress-trap {
+  position: absolute;
+  width: calc(100% / 12 * 2);
+  height: calc(100% / 16 * 2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.stress-emojis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  place-items: center;
+  width: 100%;
+  flex: 1;
+  font-size: clamp(0.75rem, 3vw, 1.05rem);
+  line-height: 1;
+}
+
+.stress-label {
+  font-size: 0.36rem;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: rgba(180, 0, 0, 0.85);
+  padding: 1px 3px;
+border-radius: 2px;
+}
+/* Estados de la trampa */
+.stress-trap.safe {
+opacity: 0.22;
+filter: grayscale(0.8);
+}
+.stress-trap.warning {
+animation: trapBlink 0.22s infinite alternate;
+}
+@keyframes trapBlink {
+from { opacity: 0.25; transform: scale(0.96); }
+to { opacity: 0.95; transform: scale(1.03); }
+}
+.stress-trap.active {
+opacity: 1;
+filter: drop-shadow(0 0 7px #ff4500) brightness(1.3);
+animation: trapShake 0.12s infinite alternate;
+}
+@keyframes trapShake {
+from { transform: translateX(-1px); }
+to { transform: translateX(1px); }
+}
+/* ==================== PERSONAJE JUGABLE: OSITO PANDA ==================== */
+.player-panda {
+position: absolute;
+width: calc(100% / 12);
+height: calc(100% / 16);
+z-index: 6;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: top 0.11s linear, left 0.11s linear;
+}
+.mini-panda {
+position: relative;
+width: 86%;
+height: 90%;
+}
+/* Orejas */
+.mini-panda::before,
+.mini-panda::after {
+content: '';
+position: absolute;
+top: 0;
+width: 30%;
+height: 28%;
+background: #3a2318;
+border-radius: 50%;
+}
+.mini-panda::before { left: 6%; }
+.mini-panda::after { right: 6%; }
+/* Cabeza blanca */
+.mp-head {
+position: absolute;
+top: 12%;
+left: 8%;
+width: 84%;
+height: 54%;
+background: #fff;
+border: 2px solid #3a2318;
+border-radius: 50%;
+z-index: 2;
+}
+/* Ojos y mejillas (cambian según dirección) */
+.mp-face {
+position: relative;
+width: 100%;
+height: 100%;
+}
+.mp-eye {
+position: absolute;
+top: 42%;
+width: 20%;
+height: 22%;
+background: #3a2318;
+border-radius: 50%;
+}
+.mp-eye.l { left: 22%; }
+.mp-eye.r { right: 22%; }
+.mp-cheek {
+position: absolute;
+top: 56%;
+width: 24%;
+height: 20%;
+background: #ff9aa2;
+border-radius: 50%;
+}
+.mp-cheek.l { left: 8%; }
+.mp-cheek.r { right: 8%; }
+/* Cuerpo con pantalón rojo */
+.mp-body {
+position: absolute;
+bottom: 4%;
+left: 18%;
+width: 64%;
+height: 36%;
+background: linear-gradient(180deg, #fff 0%, #fff 45%, #e61919 45%, #e61919 100%);
+border: 2px solid #3a2318;
+border-radius: 35%;
+z-index: 1;
+}
+/* Direcciones del osito /
+.player-panda.dir-up .mp-face {
+display: none; / De espaldas no se ven ojos /
+}
+.player-panda.dir-up .mp-body::after {
+content: ''; / Colita blanca */
+position: absolute;
+bottom: 10%;
+left: 50%;
+transform: translateX(-50%);
+width: 30%;
+height: 30%;
+background: #fff;
+border: 1.5px solid #3a2318;
+border-radius: 50%;
+}
+.player-panda.dir-left .mp-eye.r,
+.player-panda.dir-left .mp-cheek.r {
+display: none;
+}
+.player-panda.dir-left .mp-eye.l { left: 14%; }
+.player-panda.dir-left .mp-cheek.l { left: 24%; }
+.player-panda.dir-right .mp-eye.l,
+.player-panda.dir-right .mp-cheek.l {
+display: none;
+}
+.player-panda.dir-right .mp-eye.r { right: 14%; }
+.player-panda.dir-right .mp-cheek.r { right: 24%; }
+/* Animación al caminar */
+.player-panda.walking .mini-panda {
+animation: waddle 0.2s infinite alternate;
+}
+@keyframes waddle {
+from { transform: rotate(-7deg) translateY(-1px); }
+to { transform: rotate(7deg) translateY(0px); }
+}
+/* Daño recibido */
+.player-panda.hurt {
+filter: sepia(1) saturate(5) hue-rotate(-30deg);
+}
+/* ==================== CRUCETA TÁCTIL (D-PAD) ==================== */
+.controls-area {
+width: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+padding-top: 4px;
+}
+.dpad {
+display: grid;
+grid-template-columns: repeat(3, 52px);
+grid-template-rows: repeat(3, 46px);
+gap: 2px;
+}
+.dpad-btn {
+background: #2b2b33;
+border: 3px solid #555;
+border-radius: 8px;
+color: #eee;
+font-family: var(--font-retro);
+font-size: 1rem;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+box-shadow: 0 3px 0 #111;
+}
+
+.dpad-btn::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  aspect-ratio: 1 / 1;
+  background-color: currentColor;
+  clip-path: polygon(50% 15%, 10% 85%, 90% 85%);
+}
+
+.dpad-btn.down::before  { transform: rotate(180deg); }
+.dpad-btn.left::before  { transform: rotate(-90deg); }
+.dpad-btn.right::before { transform: rotate(90deg); }
+
+
+.dpad-btn:active,
+.dpad-btn.pressed {
+background: var(--hud-orange);
+color: #000;
+transform: translateY(2px);
+}
+.dpad-btn.up { grid-column: 2; grid-row: 1; }
+.dpad-btn.left { grid-column: 1; grid-row: 2; }
+.dpad-center {
+grid-column: 2;
+grid-row: 2;
+background: #1d1d22;
+border-radius: 6px;
+}
+.dpad-btn.right { grid-column: 3; grid-row: 2; }
+.dpad-btn.down { grid-column: 2; grid-row: 3; }
+/* ==================== MODALES FINALES ==================== */
+.modal {
+position: absolute;
+inset: 0;
+z-index: 50;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 18px;
+background: rgba(0, 0, 0, 0.35);
+}
+.modal.hidden {
+display: none;
+}
+.modal-card {
+width: 100%;
+max-width: 360px;
+background: rgba(255, 255, 255, 0.96);
+border: 4px solid #3a2318;
+border-radius: 18px;
+padding: 20px 16px;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+gap: 14px;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+}
+.modal-title {
+font-size: 0.95rem;
+line-height: 1.4;
+}
+.win-title { color: #d62839; }
+.lose-title { color: #3a2318; }
+.modal-text {
+font-size: 0.65rem;
+line-height: 1.6;
+color: #2b1d16;
+}
+.nes-action-btn {
+background: var(--hud-orange);
+border: 3px solid #3a2318;
+color: #fff;
+font-family: var(--font-retro);
+font-size: 0.7rem;
+padding: 12px 16px;
+border-radius: 8px;
+cursor: pointer;
+text-shadow: 1px 1px 0 #000;
+}
+/* ==================== ROSTRO GRANDE OSITO PARDO (IMAGEN 3) ==================== */
+.brown-bear-face {
+position: relative;
+width: 170px;
+height: 145px;
+margin-top: 4px;
+}
+.bb-ear {
+position: absolute;
+top: 4px;
+width: 42px;
+height: 42px;
+background: #b88b68;
+border: 4px solid #3a2318;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.bb-ear span {
+width: 20px;
+height: 20px;
+background: #5c3a24;
+border-radius: 50%;
+}
+.bb-ear.left { left: 10px; }
+.bb-ear.right { right: 10px; }
+.bb-head {
+position: absolute;
+top: 16px;
+left: 10px;
+width: 150px;
+height: 122px;
+background: #b88b68;
+border: 4px solid #3a2318;
+border-radius: 50% 50% 46% 46%;
+}
+.bb-eye {
+position: absolute;
+top: 56px;
+width: 14px;
+height: 15px;
+background: #3a2318;
+border-radius: 50%;
+}
+.bb-eye.left { left: 38px; }
+.bb-eye.right { right: 38px; }
+.bb-blush {
+position: absolute;
+top: 66px;
+width: 26px;
+height: 18px;
+background: #e5b887;
+border-radius: 50%;
+}
+.bb-blush.left { left: 14px; }
+.bb-blush.right { right: 14px; }
+.bb-mouth {
+position: absolute;
+top: 62px;
+left: 50%;
+transform: translateX(-50%);
+width: 14px;
+height: 18px;
+background: #eb7a88;
+border: 3px solid #3a2318;
+border-radius: 30% 30% 50% 50%;
+}
+/* ==================== ESCENA GAME OVER: DOS OSITOS (IMAGEN 4) ==================== */
+.hug-scene {
+position: relative;
+width: 180px;
+height: 135px;
+}
+/* Osito pardo acostado abajo */
+.hug-brown {
+position: absolute;
+bottom: 4px;
+left: 14px;
+width: 150px;
+height: 62px;
+}
+.hb-ear {
+position: absolute;
+left: 6px;
+width: 24px;
+height: 24px;
+background: #b88b68;
+border: 3px solid #3a2318;
+border-radius: 50%;
+}
+.hb-ear.top { top: -4px; }
+.hb-ear.bottom { bottom: -4px; }
+.hb-head {
+position: absolute;
+left: 12px;
+top: 0;
+width: 68px;
+height: 60px;
+background: #b88b68;
+border: 3px solid #3a2318;
+border-radius: 50%;
+z-index: 2;
+}
+.hb-eye {
+position: absolute;
+left: 34px;
+width: 10px;
+height: 4px;
+border-bottom: 3px solid #3a2318;
+border-radius: 50%;
+}
+.hb-eye.top { top: 16px; }
+.hb-eye.bottom { bottom: 16px; }
+.hb-blush {
+position: absolute;
+left: 40px;
+bottom: 8px;
+width: 14px;
+height: 10px;
+background: #d99b82;
+border-radius: 50%;
+}
+.hb-body {
+position: absolute;
+right: 8px;
+top: 6px;
+width: 82px;
+height: 50px;
+background: #b88b68;
+border: 3px solid #3a2318;
+border-radius: 40px;
+z-index: 1;
+}
+/* Panda encima consolando */
+.hug-panda {
+position: absolute;
+top: 2px;
+left: 42px;
+width: 96px;
+height: 76px;
+z-index: 3;
+}
+.hp-ear {
+position: absolute;
+top: 0;
+width: 22px;
+height: 22px;
+background: #3a2318;
+border-radius: 50%;
+}
+.hp-ear.left { left: 8px; }
+.hp-ear.right { right: 8px; }
+.hp-head {
+position: absolute;
+top: 6px;
+left: 8px;
+width: 80px;
+height: 60px;
+background: #fff;
+border: 3px solid #3a2318;
+border-radius: 50%;
+}
+.hp-eye {
+position: absolute;
+top: 30px;
+width: 9px;
+height: 9px;
+background: #3a2318;
+border-radius: 50%;
+}
+.hp-eye.left { left: 20px; }
+.hp-eye.right { right: 20px; }
+.hp-blush {
+position: absolute;
+top: 36px;
+width: 14px;
+height: 9px;
+background: #ffb3ba;
+border-radius: 50%;
+}
+.hp-blush.left { left: 8px; }
+.hp-blush.right { right: 8px; }
+.hp-mouth {
+position: absolute;
+top: 34px;
+left: 50%;
+transform: translateX(-50%);
+width: 12px;
+height: 6px;
+border-bottom: 2.5px solid #3a2318;
+border-radius: 50%;
+}
+.hp-arm {
+position: absolute;
+bottom: 2px;
+width: 24px;
+height: 16px;
+background: #fff;
+border: 3px solid #3a2318;
+border-radius: 12px;
+}
+.hp-arm.left { left: 16px; }
+.hp-arm.right { right: 16px; }
